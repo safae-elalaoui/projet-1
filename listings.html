@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces - IMMODIRECT | Location et Vente Immobilière</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IMMO<span>Direct</span></a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="listings.html">Annonces</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">À Propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Publier une Annonce</a>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="container py-5">
+        <h1 class="section-title mb-4">Toutes les Annonces</h1>
+        
+        <!-- Rent / Sale Filter Pills -->
+        <div class="filter-pills" id="filterPills">
+            <button class="filter-pill active" data-type="tout" onclick="filterListings('tout', this)">
+                <i class="fas fa-th-large me-1"></i> Tous
+            </button>
+            <button class="filter-pill" data-type="location" onclick="filterListings('location', this)">
+                <i class="fas fa-key me-1"></i> Location
+            </button>
+            <button class="filter-pill" data-type="vente" onclick="filterListings('vente', this)">
+                <i class="fas fa-tag me-1"></i> Vente
+            </button>
+        </div>
+        
+        <!-- Search and Sort -->
+        <div class="row mb-5">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Rechercher par mot-clé, ville ou quartier...">
+                    <button class="btn btn-primary" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3 mt-md-0">
+                <select class="form-select">
+                    <option selected>Trier par: Plus récentes</option>
+                    <option>Prix: Croissant</option>
+                    <option>Prix: Décroissant</option>
+                    <option>Superficie</option>
+                </select>
+            </div>
+        </div>
+        
+        
+        <div class="row" id="listingsGrid">
+        
+            <!-- Location 1: Villa Marrakech -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="location">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="images (1).jpeg" 
+                             class="card-img-top" alt="Villa Moderne à Marrakech">
+                        <span class="transaction-badge location"><i class="fas fa-key me-1"></i> Location</span>
+                        <div class="price-tag">12 000 DH/mois</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type house">Maison</span>
+                        <h5 class="card-title">Villa Moderne à Marrakech</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Marrakech, Maroc
+                        </p>
+                        <p class="card-text">Magnifique villa 3 chambres avec jardin privé et piscine dans un quartier calme.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 3 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 2 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 180 m²</li>
+                            <li><i class="fas fa-couch"></i> Meublé</li>
+                        </ul>
+                    
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location 2: Appartement Casablanca -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="location">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (1).jpeg" 
+                             class="card-img-top" alt="Appartement de Luxe à Casablanca">
+                        <span class="transaction-badge location"><i class="fas fa-key me-1"></i> Location</span>
+                        <div class="price-tag">8 500 DH/mois</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type apartment">Appartement</span>
+                        <h5 class="card-title">Appartement de Luxe à Casablanca</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Casablanca, Maroc
+                        </p>
+                        <p class="card-text">Appartement moderne 2 chambres avec vue mer, situé au cœur de Casablanca.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 2 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 2 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 120 m²</li>
+                            <li><i class="fas fa-swimming-pool"></i> Piscine</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VENTE 1: Villa Luxe Marrakech -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="vente">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (2).jpeg" 
+                             class="card-img-top" alt="Villa de Luxe à Marrakech">
+                        <span class="transaction-badge vente"><i class="fas fa-tag me-1"></i> Vente</span>
+                        <div class="price-tag sale-price">3 500 000 DH</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type house">Villa</span>
+                        <h5 class="card-title">Villa de Luxe avec Jardin à Marrakech</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Marrakech, Palmeraie
+                        </p>
+                        <p class="card-text">Splendide villa 5 chambres avec piscine, jardin paysager et finitions haut de gamme.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 5 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 3 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 350 m²</li>
+                            <li><i class="fas fa-swimming-pool"></i> Piscine</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location 3: Chambre Rabat -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="location">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (3).jpeg" 
+                             class="card-img-top" alt="Chambre Cozy à Rabat">
+                        <span class="transaction-badge location"><i class="fas fa-key me-1"></i> Location</span>
+                        <div class="price-tag">3 500 DH/mois</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type room">Chambre</span>
+                        <h5 class="card-title">Chambre Cozy au Centre de Rabat</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Rabat, Maroc
+                        </p>
+                        <p class="card-text">Chambre privée meublée dans un appartement partagé, parfaite pour étudiants.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 1 Chambre</li>
+                            <li><i class="fas fa-bath"></i> Salle de bain partagée</li>
+                            <li><i class="fas fa-wifi"></i> WiFi inclus</li>
+                            <li><i class="fas fa-utensils"></i> Cuisine partagée</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VENTE 2: Appartement F4 Rabat -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="vente">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43.jpeg" 
+                             class="card-img-top" alt="Appartement F4 à Rabat">
+                        <span class="transaction-badge vente"><i class="fas fa-tag me-1"></i> Vente</span>
+                        <div class="price-tag sale-price">1 850 000 DH</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type apartment">Appartement</span>
+                        <h5 class="card-title">Appartement F4 Haut Standing à Rabat</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Rabat, Agdal
+                        </p>
+                        <p class="card-text">Bel appartement F4 de 140m² dans une résidence sécurisée avec parking.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 3 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 2 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 140 m²</li>
+                            <li><i class="fas fa-parking"></i> Parking</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location 4: Appartement Agadir -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="location">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (1).jpeg" 
+                             class="card-img-top" alt="Appartement à Agadir">
+                        <span class="transaction-badge location"><i class="fas fa-key me-1"></i> Location</span>
+                        <div class="price-tag">6 500 DH/mois</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type apartment">Appartement</span>
+                        <h5 class="card-title">Appartement Moderne à Agadir</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Agadir, Maroc
+                        </p>
+                        <p class="card-text">Appartement neuf 2 chambres, proche de la plage et des commodités.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 2 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 1 Salle de bain</li>
+                            <li><i class="fas fa-expand"></i> 85 m²</li>
+                            <li><i class="fas fa-parking"></i> Parking</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VENTE 3: Riad Fès -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="vente">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (2).jpeg" 
+                             class="card-img-top" alt="Riad Rénové à Fès">
+                        <span class="transaction-badge vente"><i class="fas fa-tag me-1"></i> Vente</span>
+                        <div class="price-tag sale-price">2 200 000 DH</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type house">Riad</span>
+                        <h5 class="card-title">Riad Traditionnel Rénové à Fès Médina</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Fès, Médina
+                        </p>
+                        <p class="card-text">Magnifique riad rénové avec patio, terrasse panoramique et finitions artisanales.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 4 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 3 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 220 m²</li>
+                            <li><i class="fas fa-tree"></i> Patio</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location 5: Maison Traditionnelle Fès -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="location">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (3).jpeg" 
+                             class="card-img-top" alt="Maison Traditionnelle à Fès">
+                        <span class="transaction-badge location"><i class="fas fa-key me-1"></i> Location</span>
+                        <div class="price-tag">9 000 DH/mois</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type house">Maison</span>
+                        <h5 class="card-title">Maison Traditionnelle à Fès</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Fès, Maroc
+                        </p>
+                        <p class="card-text">Maison traditionnelle marocaine rénovée avec patio, 3 chambres.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 3 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 2 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 150 m²</li>
+                            <li><i class="fas fa-tree"></i> Jardin</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location 6: Studio Tanger -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="location">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43.jpeg" 
+                             class="card-img-top" alt="Studio Étudiant à Tanger">
+                        <span class="transaction-badge location"><i class="fas fa-key me-1"></i> Location</span>
+                        <div class="price-tag">2 800 DH/mois</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type room">Chambre</span>
+                        <h5 class="card-title">Studio Étudiant à Tanger</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Tanger, Maroc
+                        </p>
+                        <p class="card-text">Studio meublé idéal pour étudiant, proche de l'université.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 1 Chambre</li>
+                            <li><i class="fas fa-bath"></i> 1 Salle de bain</li>
+                            <li><i class="fas fa-expand"></i> 35 m²</li>
+                            <li><i class="fas fa-wifi"></i> WiFi inclus</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VENTE 4: Appartement Standing Casablanca -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="vente">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (1).jpeg" 
+                             class="card-img-top" alt="Appartement Standing Casablanca">
+                        <span class="transaction-badge vente"><i class="fas fa-tag me-1"></i> Vente</span>
+                        <div class="price-tag sale-price">2 800 000 DH</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type apartment">Appartement</span>
+                        <h5 class="card-title">Appartement Standing à Casablanca</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Casablanca, Ain Diab
+                        </p>
+                        <p class="card-text">Superbe appartement vue mer de 160m², résidence de standing avec sécurité 24/7.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-bed"></i> 3 Chambres</li>
+                            <li><i class="fas fa-bath"></i> 2 Salles de bain</li>
+                            <li><i class="fas fa-expand"></i> 160 m²</li>
+                            <li><i class="fas fa-water"></i> Vue Mer</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VENTE 5: Terrain Marrakech -->
+            <div class="col-lg-4 col-md-6 mb-4 listing-card" data-type="vente">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="image/WhatsApp Image 2026-05-13 at 15.26.43 (2).jpeg" 
+                             class="card-img-top" alt="Terrain Constructible Marrakech">
+                        <span class="transaction-badge vente"><i class="fas fa-tag me-1"></i> Vente</span>
+                        <div class="price-tag sale-price">4 500 000 DH</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="property-type apartment">Terrain</span>
+                        <h5 class="card-title">Terrain Constructible à Marrakech</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-map-marker-alt text-accent me-2"></i>Marrakech, Route de l'Ourika
+                        </p>
+                        <p class="card-text">Terrain viabilisé de 800m², idéal pour projet résidentiel ou riad.</p>
+                        
+                        <ul class="property-features">
+                            <li><i class="fas fa-expand"></i> 800 m²</li>
+                            <li><i class="fas fa-file-contract"></i> Titre foncier</li>
+                            <li><i class="fas fa-road"></i> Viabilisé</li>
+                            <li><i class="fas fa-building"></i> Constructible</li>
+                        </ul>
+                        
+                        <a href="detailles.html" class="btn btn-outline-primary w-100">
+                            Voir les Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pagination -->
+        <nav aria-label="Pagination" class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Suivant</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="navbar-brand text-white mb-3">IMMO<span>Direct</span></h3>
+                    <p class="text-light">Votre plateforme de confiance pour louer, acheter et vendre des biens immobiliers au Maroc. Des logements de qualité, des propriétaires vérifiés.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Liens Rapides</h5>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="listings.html">Annonces</a></li>
+                            <li><a href="about.html">À Propos</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Types de Biens</h5>
+                        <ul>
+                            <li><a href="listings.html">Maisons</a></li>
+                            <li><a href="listings.html">Appartements</a></li>
+                            <li><a href="listings.html">Chambres</a></li>
+                            <li><a href="contact.html">Publier une annonce</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-links">
+                        <h5>Contact</h5>
+                        <ul class="text-light">
+                            <li class="mb-2">
+                                <i class="fas fa-map-marker-alt text-accent me-2"></i> 
+                                MOHAMMEDIA
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-phone text-accent me-2"></i> 
+                                +212 638677255
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-envelope text-accent me-2"></i> 
+                                safae10maroc25@gmail.com
+                            </li>
+                            <li>
+                                <i class="fas fa-clock text-accent me-2"></i> 
+                                Lun-Ven: 9:00-18:00
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 IMMODIRECT. Tous droits réservés. | Location et Vente Immobilière au Maroc</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== BOOTSTRAP JS ========== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function filterListings(type, btn) {
+            // Update active pill
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.remove('active', 'vente-active');
+            });
+            
+            if (type === 'vente') {
+                btn.classList.add('vente-active');
+            } else {
+                btn.classList.add('active');
+            }
+            
+            // Filter cards
+            const cards = document.querySelectorAll('.listing-card');
+            cards.forEach(card => {
+                if (type === 'tout') {
+                    card.style.display = '';
+                } else if (card.dataset.type === type) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
